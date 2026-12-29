@@ -6,15 +6,18 @@ React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui, Framer Motion a React Rou
 
 ## Príkazy
 
-| Príkaz              | Popis                             |
-| ------------------- | --------------------------------- |
-| `npm install`       | inštalácia závislostí             |
-| `npm run dev`       | vývojový server                   |
-| `npm run build`     | produkčný build do `dist`         |
-| `npm run preview`   | náhľad buildu                     |
-| `npm run lint`      | ESLint                            |
-| `npm run typecheck` | kontrola typov                    |
-| `npm run deploy`    | build a nasadenie na GitHub Pages |
+| Príkaz              | Popis                     |
+| ------------------- | ------------------------- |
+| `npm install`       | inštalácia závislostí     |
+| `npm run dev`       | vývojový server           |
+| `npm run build`     | produkčný build do `dist` |
+| `npm run preview`   | náhľad buildu             |
+| `npm run lint`      | ESLint                    |
+| `npm run typecheck` | kontrola typov            |
+
+## Nasadenie
+
+Po každom merge do `main` web zostaví a nasadí GitHub Action `.github/workflows/deploy.yml`.
 
 ## Kde čo upraviť
 
