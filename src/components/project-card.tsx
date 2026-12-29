@@ -37,7 +37,9 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       >
         <img
           src={image}
-          alt={title}
+          alt={`Ukážka projektu ${title}`}
+          width={1440}
+          height={810}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
@@ -52,13 +54,13 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           </h2>
 
           {/* Link (icons) */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1">
             {github && (
               <a
                 href={github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 transition-colors hover:text-white"
+                className="p-1 text-zinc-400 transition-colors hover:text-white"
                 title="Zdrojový kód na GitHube"
                 aria-label={`Zdrojový kód projektu ${title} na GitHube`}
               >
@@ -69,8 +71,9 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 transition-colors hover:text-amber-400"
+              className="p-1 text-zinc-400 transition-colors hover:text-amber-400"
               title="Otvoriť projekt"
+              aria-label={`Otvoriť projekt ${title}`}
             >
               <ArrowUpRight className="h-6 w-6 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>

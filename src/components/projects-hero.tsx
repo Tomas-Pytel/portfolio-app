@@ -8,7 +8,7 @@ const projects = [
       "Informačný systém pre endokrinologickú ambulanciu. Spája evidenciu pacientov, objednávanie termínov, čakáreň, vyšetrenia a laboratórne výsledky. Verejná ukážka so syntetickými dátami umožňuje vyskúšať si rolu lekára, sestry, recepcie aj administrátora.",
     link: "https://endocare-lac.vercel.app/",
     image: `${import.meta.env.BASE_URL}endocare.webp`,
-    tags: ["Nextjs", "ASP.NET", "PostgreSQL", "MUI", "Docker"],
+    tags: ["Next.js", "ASP.NET", "PostgreSQL", "MUI", "Docker"],
   },
   {
     title: "Flatily",
@@ -16,15 +16,15 @@ const projects = [
       "Webová aplikácia na správu prenajímaných nehnuteľností, nájomníkov a zmlúv. Projekt je vo vývoji, neskôr pribudnú platby, vyúčtovanie a portál nájomníka.",
     link: "https://flatily-rosy.vercel.app/",
     image: `${import.meta.env.BASE_URL}flatily.webp`,
-    tags: ["Nextjs", "ASP.NET", "PostgreSQL", "Supabase", "Zod"],
+    tags: ["Next.js", "ASP.NET", "PostgreSQL", "Supabase", "Zod"],
   },
   {
     title: "Portfolio 2026",
     description:
-      "Táto stránka — osobné portfolio postavené na modernom stacku s dôrazom na animácie, typografiu a čistý kód.",
+      "Táto stránka — osobné portfólio postavené na modernom stacku s dôrazom na animácie, typografiu a čistý kód.",
     link: "https://tomas-pytel.github.io/portfolio-app/",
     image: `${import.meta.env.BASE_URL}portfolio.webp`,
-    tags: ["React", "Tailwind", "Framer Motion", "Typescript"],
+    tags: ["React", "Tailwind", "Framer Motion", "TypeScript"],
   },
 ]
 
@@ -56,12 +56,16 @@ export default function ProjectsHero() {
               {/* Image */}
               <a
                 href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="relative w-full overflow-hidden rounded-2xl md:w-1/2"
               >
                 <div className="aspect-video w-full bg-zinc-900">
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={`Ukážka projektu ${project.title}`}
+                    width={1440}
+                    height={810}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -95,9 +99,14 @@ export default function ProjectsHero() {
                 {/* CTA */}
                 <a
                   href={project.link}
-                  className="group/btn flex w-fit items-center gap-2 text-sm font-semibold text-zinc-300 transition-colors duration-200 hover:text-amber-400"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/btn flex w-fit items-center gap-2 py-1 text-sm font-semibold text-zinc-300 transition-colors duration-200 hover:text-amber-400"
                 >
-                  Zobraziť projekt
+                  <span>
+                    Zobraziť projekt
+                    <span className="sr-only"> {project.title}</span>
+                  </span>
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                 </a>
               </div>

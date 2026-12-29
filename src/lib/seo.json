@@ -14,7 +14,7 @@
     "projects": {
       "path": "projekty/",
       "title": "Projekty | Tomáš Pytel - Tvorba webových aplikácií",
-      "description": "Prezrite si moje portfólio projektov. Od komplexných full-stack aplikácií po osobné experimenty v React, Tailwind a Typescript."
+      "description": "Prezrite si moje portfólio projektov. Od komplexných full-stack aplikácií po osobné experimenty v React, Tailwind a TypeScript."
     },
     "contact": {
       "path": "kontakt/",

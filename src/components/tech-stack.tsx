@@ -20,7 +20,7 @@ export default function TechStack() {
   return (
     <section className="border-y border-zinc-900 bg-zinc-950/50 py-12 backdrop-blur-sm">
       <div className="mx-auto max-w-6xl px-6">
-        <p className="mb-8 text-center text-sm font-medium tracking-widest text-zinc-500 uppercase">
+        <p className="mb-8 text-center text-sm font-medium tracking-widest text-zinc-400 uppercase">
           Technológie, s ktorými pracujem
         </p>
         <div className="flex flex-wrap justify-center gap-8 opacity-80 md:gap-16">
@@ -28,16 +28,18 @@ export default function TechStack() {
             <motion.div
               key={tech.name}
               whileHover={{ scale: 1.05 }}
-              className="group flex cursor-pointer items-center gap-2 transition-all duration-300"
+              className="group flex cursor-default items-center gap-2 transition-all duration-300"
             >
               <div className="flex h-8 w-8 items-center justify-center grayscale filter transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(245,158,11,0.3)] group-hover:grayscale-0">
                 <img
                   src={`${import.meta.env.BASE_URL}icons/${tech.icon}`}
-                  alt={tech.name}
+                  alt=""
+                  width={28}
+                  height={28}
                   className="h-7 w-7 object-contain"
                 />
               </div>
-              <span className="text-xs font-medium text-zinc-500 transition-colors duration-300 group-hover:text-amber-400 md:text-sm">
+              <span className="text-xs font-medium text-zinc-400 transition-colors duration-300 group-hover:text-amber-400 md:text-sm">
                 {tech.name}
               </span>
             </motion.div>

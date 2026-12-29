@@ -13,6 +13,7 @@ export default function Home() {
     name: "Tomáš Pytel",
     givenName: "Tomáš",
     familyName: "Pytel",
+    email: "mailto:tomas.pytel12@gmail.com",
     jobTitle: "Full-stack Developer",
     url: "https://tomas-pytel.github.io/portfolio-app/",
     nationality: {
@@ -34,7 +35,7 @@ export default function Home() {
     knowsAbout: [
       "React",
       "TypeScript",
-      "Nextjs",
+      "Next.js",
       "Tailwind",
       "PostgreSQL",
       "C#",
@@ -48,7 +49,6 @@ export default function Home() {
     sameAs: [
       "https://github.com/Tomas-Pytel",
       "https://www.linkedin.com/in/tomáš-pytel-6272863a4/",
-      "mailto:tomas.pytel12@gmail.com",
     ],
   }
 

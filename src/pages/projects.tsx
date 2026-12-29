@@ -10,7 +10,7 @@ const allProjects = [
     link: "https://endocare-lac.vercel.app/",
     github: "https://github.com/Tomas-Pytel/endocare",
     image: `${import.meta.env.BASE_URL}endocare.webp`,
-    tags: ["Nextjs", "ASP.NET", "PostgreSQL", "MUI", "Docker"],
+    tags: ["Next.js", "ASP.NET", "PostgreSQL", "MUI", "Docker"],
   },
   {
     title: "Flatily",
@@ -19,16 +19,16 @@ const allProjects = [
     link: "https://flatily-rosy.vercel.app/",
     github: "https://github.com/Tomas-Pytel/flatily2",
     image: `${import.meta.env.BASE_URL}flatily.webp`,
-    tags: ["Nextjs", "ASP.NET", "PostgreSQL", "Supabase", "Zod"],
+    tags: ["Next.js", "ASP.NET", "PostgreSQL", "Supabase", "Zod"],
   },
   {
     title: "Portfolio 2026",
     description:
-      "Táto stránka — osobné portfolio postavené na modernom stacku s dôrazom na animácie, typografiu a čistý kód.",
+      "Táto stránka — osobné portfólio postavené na modernom stacku s dôrazom na animácie, typografiu a čistý kód.",
     link: "https://tomas-pytel.github.io/portfolio-app/",
     github: "https://github.com/tomas-pytel/portfolio-app",
     image: `${import.meta.env.BASE_URL}portfolio.webp`,
-    tags: ["React", "Tailwind", "Framer Motion", "Typescript"],
+    tags: ["React", "Tailwind", "Framer Motion", "TypeScript"],
   },
 ]
 
@@ -36,7 +36,7 @@ export default function ProjectsPage() {
   usePageMeta("projects")
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+    <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
