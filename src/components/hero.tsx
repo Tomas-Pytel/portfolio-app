@@ -31,8 +31,9 @@ export default function Hero() {
           Full-stack Developer
         </Badge>
 
-        <h1 className="mb-6 cursor-default bg-linear-to-r from-amber-400 to-orange-500 bg-clip-text text-4xl font-bold tracking-tighter text-white transition-colors duration-500 hover:text-transparent sm:text-5xl md:text-7xl">
-          Tvorím digitálne produkty <br /> spojením kódu a dizajnu
+        <h1 className="mb-6 cursor-default bg-linear-to-r from-amber-400 to-orange-500 bg-clip-text text-4xl font-bold tracking-tighter text-balance text-white transition-colors duration-500 hover:text-transparent sm:text-5xl md:text-7xl">
+          Tvorím digitálne produkty <br className="hidden sm:block" /> spojením
+          kódu a dizajnu
         </h1>
 
         <p className="mx-auto mb-10 max-w-150 text-sm leading-relaxed text-zinc-400 sm:text-lg">

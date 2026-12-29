@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, NavLink as RouterNavLink } from "react-router-dom"
 import { Button } from "./ui/button"
 import { Menu, X } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
@@ -21,16 +21,23 @@ export default function Navbar() {
   ]
 
   return (
-    <nav className="mx-auto max-w-6xl px-4 sm:px-10">
+    <nav
+      aria-label="Hlavná navigácia"
+      className="mx-auto max-w-6xl px-4 sm:px-6"
+    >
       {/* Top bar */}
       <div className="flex items-center justify-between py-6">
         <Link
           to="/"
+          aria-label="Tomáš Pytel – domov"
+          onClick={() => setOpen(false)}
           className="transition-transform duration-300 hover:scale-105 active:scale-95"
         >
           <img
-            src={`${import.meta.env.BASE_URL}portfolio-logo.webp`}
-            alt="Logo"
+            src={`${import.meta.env.BASE_URL}portfolio-logo-192.webp`}
+            alt=""
+            width={48}
+            height={48}
             className="h-12 w-12 rounded-xl object-contain transition-all duration-300"
             style={{ filter: "drop-shadow(0 0 20px rgba(245,158,11,0.6))" }}
           />
@@ -43,9 +50,9 @@ export default function Navbar() {
               key={index}
               variant="ghost"
               asChild
-              className="px-3 font-medium text-zinc-400 hover:bg-amber-500/10 hover:text-amber-400 dark:hover:bg-amber-500/10"
+              className="px-3 font-medium text-zinc-400 hover:bg-amber-500/10 hover:text-amber-400 aria-[current=page]:text-amber-400 dark:hover:bg-amber-500/10"
             >
-              <Link to={link.href}>{link.label}</Link>
+              <RouterNavLink to={link.href}>{link.label}</RouterNavLink>
             </Button>
           ))}
         </div>
@@ -79,13 +86,13 @@ export default function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.05 }}
                 >
-                  <Link
+                  <RouterNavLink
                     to={link.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-400 transition hover:bg-amber-500/10 hover:text-amber-400"
+                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-400 transition hover:bg-amber-500/10 hover:text-amber-400 aria-[current=page]:text-amber-400"
                   >
                     {link.label}
-                  </Link>
+                  </RouterNavLink>
                 </motion.div>
               ))}
             </div>

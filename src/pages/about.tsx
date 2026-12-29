@@ -7,7 +7,7 @@ const journey = [
   {
     title: "Programátor / IT Systems Developer",
     company: "IPESOFT spol. s r.o.",
-    period: "FEB 2025 - APR 2026",
+    period: "FEB 2025 – APR 2026",
     description:
       "Vývoj a údržba informačných systémov (Java, JavaScript, React, TypeScript). Práca s databázou Postgres, návrh UX/UI a návrh a implementácia aplikačného rozhrania pre interný systém.",
     type: "work",
@@ -15,7 +15,7 @@ const journey = [
   {
     title: "Inteligentné informačné systémy (Ing.)",
     company: "Žilinská univerzita (FRI)",
-    period: "SEP 2025 - Doteraz",
+    period: "SEP 2025 – doteraz",
     description:
       "Pokračovanie v inžinierskom štúdiu so zameraním na pokročilé informačné systémy a AI.",
     type: "edu",
@@ -23,14 +23,14 @@ const journey = [
   {
     title: "Informatika (Bc.)",
     company: "Žilinská univerzita (FRI)",
-    period: "SEP 2022 - JÚN 2025",
+    period: "SEP 2022 – JÚN 2025",
     description: "Získanie bakalárskeho titulu v odbore Informatika.",
     type: "edu",
   },
   {
     title: "Bilingválne štúdium (Anglický jazyk)",
     company: "Gymnázium J. M. Hurbana v Čadci",
-    period: "SEP 2017 - JÚN 2022",
+    period: "SEP 2017 – JÚN 2022",
     description:
       "Stredoškolské štúdium zamerané na anglický jazyk v bilingválnej sekcii.",
     type: "edu",
@@ -90,7 +90,7 @@ export default function About() {
                 <CardHeader className="flex flex-col items-start gap-4 space-y-0 pb-2 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <CardTitle className="text-xl font-bold text-zinc-100">
-                      {item.title}
+                      <h3>{item.title}</h3>
                     </CardTitle>
                     <div className="mt-2 flex items-center gap-2 text-sm font-medium text-amber-500/80">
                       {item.company}

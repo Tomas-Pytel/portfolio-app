@@ -14,9 +14,9 @@ export default function Contact() {
         Kontakt
       </p>
       <h1 className="mb-8 text-5xl font-bold tracking-tighter text-white md:text-7xl">
-        Máš projekt alebo nápad? <br />
+        Máte projekt alebo nápad? <br />
         <span className="bg-linear-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
-          Ozvi sa mi.
+          Ozvite sa mi.
         </span>
       </h1>
 
