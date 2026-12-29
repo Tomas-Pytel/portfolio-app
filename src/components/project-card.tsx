@@ -26,7 +26,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/50 p-6 transition-all duration-300 hover:-translate-y-2 hover:border-amber-500/50 hover:bg-zinc-900 hover:shadow-2xl hover:shadow-amber-500/10"
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/50 p-6 transition-[translate,border-color,background-color,box-shadow] duration-300 hover:-translate-y-2 hover:border-amber-500/50 hover:bg-zinc-900 hover:shadow-2xl hover:shadow-amber-500/10"
     >
       {/* Project image */}
       <a

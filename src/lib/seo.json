@@ -1,0 +1,25 @@
+{
+  "siteUrl": "https://tomas-pytel.github.io/portfolio-app/",
+  "pages": {
+    "home": {
+      "path": "",
+      "title": "Tomáš Pytel | Full-stack Developer",
+      "description": "Som Tomáš Pytel, junior full-stack developer z Čadce. Tvorím moderné webové aplikácie s využitím React, Next.js a Node.js."
+    },
+    "about": {
+      "path": "o-mne/",
+      "title": "O mne | Tomáš Pytel - Full-stack Developer",
+      "description": "Zistite viac o mojej ceste k programovaniu. Som študent FRI UNIZA a full-stack developer zameraný na moderný web development a self-hosting."
+    },
+    "projects": {
+      "path": "projekty/",
+      "title": "Projekty | Tomáš Pytel - Tvorba webových aplikácií",
+      "description": "Prezrite si moje portfólio projektov. Od komplexných full-stack aplikácií po osobné experimenty v React, Tailwind a Typescript."
+    },
+    "contact": {
+      "path": "kontakt/",
+      "title": "Kontakt | Ozvite sa mi - Tomáš Pytel",
+      "description": "Máte projekt alebo nápad na spoluprácu? Hľadáte šikovného programátora? Ozvite sa mi, som otvorený novým príležitostiam."
+    }
+  }
+}

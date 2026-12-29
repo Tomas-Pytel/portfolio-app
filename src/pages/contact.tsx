@@ -2,27 +2,17 @@ import { Button } from "@/components/ui/button"
 import { Mail } from "lucide-react"
 
 import { Github, Linkedin } from "../components/footer"
-import { Helmet } from "react-helmet-async"
+import { usePageMeta } from "@/lib/use-page-meta"
 
 export default function Contact() {
+  usePageMeta("contact")
+
   return (
     <div className="mx-auto max-w-4xl animate-in px-6 py-32 text-center duration-700 fade-in">
-      <Helmet>
-        <title>Kontakt | Ozvite sa mi - Tomáš Pytel</title>
-        <meta
-          name="description"
-          content="Máte projekt alebo nápad na spoluprácu? Hľadáte šikovného programátora? Ozvite sa mi, som otvorený novým príležitostiam."
-        />
-        <link
-          rel="canonical"
-          href="https://Tomas-Pytel.github.io/portfolio-app/kontakt"
-        />
-      </Helmet>
-
       {/** Content */}
-      <h2 className="mb-6 text-sm font-bold tracking-[0.3em] text-amber-500 uppercase">
+      <p className="mb-6 text-sm font-bold tracking-[0.3em] text-amber-500 uppercase">
         Kontakt
-      </h2>
+      </p>
       <h1 className="mb-8 text-5xl font-bold tracking-tighter text-white md:text-7xl">
         Máš projekt alebo nápad? <br />
         <span className="bg-linear-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
@@ -50,11 +40,12 @@ export default function Contact() {
           <Button
             variant="outline"
             size="icon"
-            className="h-12 w-12 rounded-full border-zinc-800 bg-zinc-900/50 hover:border-amber-500/50 hover:text-amber-400"
+            className="h-12 w-12 rounded-full border-zinc-800 bg-zinc-900/50 hover:border-amber-500/50 hover:text-amber-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-amber-500/50"
             asChild
           >
             <a
               href="https://github.com/Tomas-Pytel"
+              aria-label="GitHub"
               target="_blank"
               rel="noreferrer"
             >
@@ -64,11 +55,12 @@ export default function Contact() {
           <Button
             variant="outline"
             size="icon"
-            className="h-12 w-12 rounded-full border-zinc-800 bg-zinc-900/50 hover:border-amber-500/50 hover:text-amber-400"
+            className="h-12 w-12 rounded-full border-zinc-800 bg-zinc-900/50 hover:border-amber-500/50 hover:text-amber-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-amber-500/50"
             asChild
           >
             <a
               href="https://www.linkedin.com/in/tom%C3%A1%C5%A1-pytel-6272863a4/"
+              aria-label="LinkedIn"
               target="_blank"
               rel="noreferrer"
             >

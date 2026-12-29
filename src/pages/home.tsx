@@ -1,9 +1,11 @@
 import Hero from "@/components/hero"
 import ProjectsHero from "@/components/projects-hero"
 import TechStack from "@/components/tech-stack"
-import { Helmet } from "react-helmet-async"
+import { usePageMeta } from "@/lib/use-page-meta"
 
 export default function Home() {
+  usePageMeta("home")
+
   // Schema for google
   const schemaData = {
     "@context": "https://schema.org",
@@ -12,7 +14,7 @@ export default function Home() {
     givenName: "Tomáš",
     familyName: "Pytel",
     jobTitle: "Full-stack Developer",
-    url: "https://Tomas-Pytel.github.io/portfolio-app/",
+    url: "https://tomas-pytel.github.io/portfolio-app/",
     nationality: {
       "@type": "Country",
       name: "Slovakia",
@@ -51,20 +53,8 @@ export default function Home() {
   }
 
   return (
-    <div className="animate-in duration-700 fade-in">
-      <Helmet>
-        <title>Tomáš Pytel | Full-stack Developer</title>
-        <meta
-          name="description"
-          content="Som Tomáš Pytel, junior full-stack developer z Čadce. Tvorím moderné webové aplikácie s využitím React, Next.js a Node.js."
-        />
-        <link
-          rel="canonical"
-          href="https://Tomas-Pytel.github.io/portfolio-app/"
-        />
-        {/* Inserted schema */}
-        <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
-      </Helmet>
+    <div>
+      <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       <Hero />
       <TechStack />
       <ProjectsHero />

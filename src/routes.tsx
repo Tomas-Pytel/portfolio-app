@@ -6,6 +6,7 @@ import Home from "./pages/home.tsx"
 import About from "./pages/about.tsx"
 import Contact from "./pages/contact.tsx"
 import Projects from "./pages/projects.tsx"
+import NotFound from "./pages/not-found.tsx"
 
 export const router = createBrowserRouter(
   [
@@ -28,6 +29,10 @@ export const router = createBrowserRouter(
         {
           path: "/projekty",
           element: <Projects />,
+        },
+        {
+          path: "*",
+          element: <NotFound />,
         },
       ],
     },

@@ -43,7 +43,7 @@ export default function Navbar() {
               key={index}
               variant="ghost"
               asChild
-              className="px-3 font-medium text-zinc-400 hover:bg-amber-500/10 hover:text-amber-400"
+              className="px-3 font-medium text-zinc-400 hover:bg-amber-500/10 hover:text-amber-400 dark:hover:bg-amber-500/10"
             >
               <Link to={link.href}>{link.label}</Link>
             </Button>
@@ -54,7 +54,8 @@ export default function Navbar() {
         <button
           className="flex items-center justify-center rounded-lg border border-zinc-800 p-2 text-zinc-400 transition hover:border-zinc-700 hover:text-amber-400 md:hidden"
           onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
+          aria-label={open ? "Zavrieť menu" : "Otvoriť menu"}
+          aria-expanded={open}
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>

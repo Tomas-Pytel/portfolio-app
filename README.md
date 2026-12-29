@@ -1,21 +1,29 @@
-# React + TypeScript + Vite + shadcn/ui
+# Portfólio – Tomáš Pytel
 
-This is a template for a new Vite project with React, TypeScript, and shadcn/ui.
+Osobné portfólio: <https://tomas-pytel.github.io/portfolio-app/>
 
-## Adding components
+React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui, Framer Motion a React Router.
 
-To add components to your app, run the following command:
+## Príkazy
 
-```bash
-npx shadcn@latest add button
-```
+| Príkaz              | Popis                     |
+| ------------------- | ------------------------- |
+| `npm install`       | inštalácia závislostí     |
+| `npm run dev`       | vývojový server           |
+| `npm run build`     | produkčný build do `dist` |
+| `npm run preview`   | náhľad buildu             |
+| `npm run lint`      | ESLint                    |
+| `npm run typecheck` | kontrola typov            |
 
-This will place the ui components in the `src/components` directory.
+## Nasadenie
 
-## Using components
+Po každom merge do `main` web zostaví a nasadí GitHub Action `.github/workflows/deploy.yml`.
 
-To use the components in your app, import them as follows:
+## Kde čo upraviť
 
-```tsx
-import { Button } from "@/components/ui/button"
-```
+- **Projekty:** `src/pages/projects.tsx` (všetky) a `src/components/projects-hero.tsx` (úvodná stránka), obrázky v `public/`
+- **Pracovná a študijná cesta:** `src/pages/about.tsx`
+- **Technológie:** `src/components/tech-stack.tsx`, ikony v `public/icons/`
+- **SEO titulky a popisy:** `src/lib/seo.json`
+
+`postbuild.js` po builde vytvorí zo `seo.json` HTML pre každú podstránku a `sitemap.xml`. Nová stránka potrebuje cestu v `src/routes.tsx` aj záznam v `seo.json`.
