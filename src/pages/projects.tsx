@@ -4,13 +4,22 @@ import ProjectCard from "@/components/project-card"
 
 const allProjects = [
   {
+    title: "EndoCare",
+    description:
+      "Informačný systém pre endokrinologickú ambulanciu. Spája evidenciu pacientov, objednávanie termínov, čakáreň, vyšetrenia a laboratórne výsledky. Verejná ukážka so syntetickými dátami umožňuje vyskúšať si rolu lekára, sestry, recepcie aj administrátora.",
+    link: "https://endocare-lac.vercel.app/",
+    github: "https://github.com/Tomas-Pytel/endocare",
+    image: `${import.meta.env.BASE_URL}endocare.webp`,
+    tags: ["Nextjs", "ASP.NET", "PostgreSQL", "MUI", "Docker"],
+  },
+  {
     title: "Flatily",
     description:
-      "Komplexná webová aplikácia na správu nájomných nehnuteľností. Umožňuje prenajímateľom sledovať platby, zmluvy a komunikáciu s nájomníkmi na jednom mieste.",
+      "Webová aplikácia na správu prenajímaných nehnuteľností, nájomníkov a zmlúv. Projekt je vo vývoji, neskôr pribudnú platby, vyúčtovanie a portál nájomníka.",
     link: "https://flatily-rosy.vercel.app/",
-    github: "",
+    github: "https://github.com/Tomas-Pytel/flatily2",
     image: `${import.meta.env.BASE_URL}flatily.webp`,
-    tags: ["Nextjs", "Supabase", "Tailwind", "Prisma", "Zod"],
+    tags: ["Nextjs", "ASP.NET", "PostgreSQL", "Supabase", "Zod"],
   },
   {
     title: "Portfolio 2026",
