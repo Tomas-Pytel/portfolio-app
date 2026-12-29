@@ -25,9 +25,9 @@ export default function ProjectsHero() {
     <section className="mx-auto max-w-6xl px-6 py-24">
       {/* Header */}
       <div className="mb-16">
-        <h3 className="text-4xl font-bold tracking-tight text-white md:text-5xl">
+        <h2 className="text-4xl font-bold tracking-tight text-white md:text-5xl">
           Moja práca
-        </h3>
+        </h2>
       </div>
 
       {/* Projects */}
@@ -64,9 +64,9 @@ export default function ProjectsHero() {
 
               {/* Content */}
               <div className="flex w-full flex-col justify-center md:w-1/2">
-                <h4 className="mb-4 text-3xl font-bold tracking-tight text-zinc-100 transition-colors duration-300 group-hover:text-amber-400 md:text-4xl">
+                <h3 className="mb-4 text-3xl font-bold tracking-tight text-zinc-100 transition-colors duration-300 group-hover:text-amber-400 md:text-4xl">
                   {project.title}
-                </h4>
+                </h3>
 
                 <p className="mb-8 text-base leading-relaxed text-zinc-400">
                   {project.description}

@@ -1,11 +1,17 @@
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge" // <-- 1. Import Badge
+import { Badge } from "@/components/ui/badge"
 import { Link } from "react-router-dom"
 
 export default function Hero() {
   return (
-    <section className="relative flex flex-col items-center justify-center overflow-hidden px-6 py-24 text-center sm:px-6 sm:py-24">
+    <motion.section
+      // Glow and content share one fade, so the glow never shows through the buttons
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="relative flex flex-col items-center justify-center overflow-hidden px-6 py-24 text-center sm:px-6 sm:py-24"
+    >
       {/** Background blur */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute bottom-0 left-1/2 h-125 w-175 -translate-x-1/2 translate-y-[40%] rounded-full bg-amber-500/20 opacity-50 blur-[100px]"></div>
@@ -13,14 +19,14 @@ export default function Hero() {
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ y: 20 }}
+        animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
         className="relative z-10 flex flex-col items-center"
       >
         <Badge
           variant="outline"
-          className="mb-8 border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-amber-400 uppercase backdrop-blur-sm"
+          className="mb-8 border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-amber-400 uppercase"
         >
           Full-stack Developer
         </Badge>
@@ -46,12 +52,12 @@ export default function Hero() {
             size="lg"
             variant="outline"
             asChild
-            className="rounded-full border-zinc-800 bg-zinc-950/50 px-8 text-white backdrop-blur-sm transition-colors hover:bg-zinc-900 hover:text-amber-400"
+            className="rounded-full border-zinc-800 bg-zinc-950 px-8 text-white transition-colors hover:bg-zinc-900 hover:text-amber-400 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:bg-zinc-900"
           >
             <Link to="/kontakt">Kontaktujte ma</Link>
           </Button>
         </div>
       </motion.div>
-    </section>
+    </motion.section>
   )
 }

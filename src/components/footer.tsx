@@ -42,7 +42,7 @@ export default function Footer() {
                 Bc. Tomáš Pytel
               </span>
               <span className="text-xs text-zinc-600">
-                © 2026 · Všetky práva vyhradené
+                © {new Date().getFullYear()} · Všetky práva vyhradené
               </span>
             </div>
           </div>
