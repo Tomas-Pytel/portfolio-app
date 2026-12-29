@@ -1,10 +1,12 @@
-import { motion } from "framer-motion"
-import { usePageMeta } from "@/lib/use-page-meta"
+import PageHeader from "@/components/page-header"
 import ProjectCard from "@/components/project-card"
+import { usePageMeta } from "@/lib/use-page-meta"
 
 const allProjects = [
   {
     title: "EndoCare",
+    platform: "Vercel · Azure",
+    status: "Verejná ukážka",
     description:
       "Informačný systém pre endokrinologickú ambulanciu. Spája evidenciu pacientov, objednávanie termínov, čakáreň, vyšetrenia a laboratórne výsledky. Verejná ukážka so syntetickými dátami umožňuje vyskúšať si rolu lekára, sestry, recepcie aj administrátora. Frontend beží na Verceli, backend v Azure Container Apps z Docker obrazu uloženého v GHCR.",
     link: "https://endocare-lac.vercel.app/",
@@ -22,6 +24,8 @@ const allProjects = [
   },
   {
     title: "Flatily",
+    platform: "Vercel · Azure",
+    status: "Vo vývoji",
     description:
       "Webová aplikácia na správu prenajímaných nehnuteľností, nájomníkov a zmlúv. Projekt je vo vývoji, neskôr pribudnú platby, vyúčtovanie a portál nájomníka. Frontend beží na Verceli, backend v Azure Container Apps z Docker obrazu uloženého v GHCR.",
     link: "https://flatily-rosy.vercel.app/",
@@ -40,6 +44,8 @@ const allProjects = [
   },
   {
     title: "Portfolio 2026",
+    platform: "GitHub Pages",
+    status: "Táto stránka",
     description:
       "Táto stránka — osobné portfólio postavené na modernom stacku s dôrazom na animácie, typografiu a čistý kód. Na GitHub Pages sa nasadzuje automaticky cez GitHub Actions.",
     link: "https://tomas-pytel.github.io/portfolio-app/",
@@ -59,33 +65,22 @@ export default function ProjectsPage() {
   usePageMeta("projects")
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="mb-20 text-center md:text-left"
-      >
-        <h1 className="mb-6 text-5xl font-bold tracking-tighter text-white md:text-7xl">
-          Všetky{" "}
-          <span className="bg-linear-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
-            projekty
-          </span>
-        </h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-zinc-400 md:text-xl">
-          Prehľad mojich doterajších prác, od komplexných full-stack aplikácií
-          až po osobné experimenty. Každý projekt je pre mňa príležitosťou
-          naučiť sa niečo nové.
-        </p>
-      </motion.div>
+    <>
+      <PageHeader label="Projekty" title="Všetky projekty">
+        Prehľad mojich doterajších prác, od komplexných full-stack aplikácií až
+        po osobné experimenty. Každý projekt je pre mňa príležitosťou naučiť sa
+        niečo nové.
+      </PageHeader>
 
-      {/* Grid with projects */}
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-2 lg:gap-12">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-x-8 gap-y-14 px-6 py-14 sm:px-10 md:grid-cols-2">
         {allProjects.map((project, i) => (
-          <ProjectCard key={project.title} index={i} project={project} />
+          <ProjectCard
+            key={project.title}
+            project={project}
+            featured={i === 0}
+          />
         ))}
       </div>
-    </div>
+    </>
   )
 }

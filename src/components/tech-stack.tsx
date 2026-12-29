@@ -1,54 +1,91 @@
-import { motion } from "framer-motion"
+import { ArrowRight } from "lucide-react"
+import { Link } from "react-router-dom"
 
-const technologies = [
-  { name: "React", icon: "react-original.svg" },
-  { name: "Next.js", icon: "nextjs-original.svg" },
-  { name: "Node.js", icon: "nodejs-original.svg" },
-  { name: "Tailwind", icon: "tailwindcss-original.svg" },
-  { name: "TypeScript", icon: "typescript-original.svg" },
-  { name: "PostgreSQL", icon: "postgresql-original.svg" },
-  { name: "Oracle", icon: "oracle-original.svg" },
-  { name: "C#", icon: "csharp-original.svg" },
-  { name: "ASP.NET", icon: "dotnetcore-original.svg" },
-  { name: "Git", icon: "git-original.svg" },
-  { name: "Java", icon: "java-original.svg" },
-  { name: "Python", icon: "python-original.svg" },
-  { name: "Bootstrap", icon: "bootstrap-original.svg" },
-  { name: "MUI", icon: "materialui-original.svg" },
-  { name: "Supabase", icon: "supabase-original.svg" },
-  { name: "Docker", icon: "docker-original.svg" },
-  { name: "Azure", icon: "azure-original.svg" },
-  { name: "Vercel", icon: "vercel-original.svg" },
-  { name: "GitHub Actions", icon: "githubactions-original.svg" },
+const groups = [
+  {
+    title: "Frontend",
+    items: [
+      { name: "React", icon: "react-original.svg" },
+      { name: "Next.js", icon: "nextjs-original.svg" },
+      { name: "TypeScript", icon: "typescript-original.svg" },
+      { name: "Tailwind", icon: "tailwindcss-original.svg" },
+      { name: "MUI", icon: "materialui-original.svg" },
+      { name: "Bootstrap", icon: "bootstrap-original.svg" },
+    ],
+  },
+  {
+    title: "Backend",
+    items: [
+      { name: "C#", icon: "csharp-original.svg" },
+      { name: "ASP.NET", icon: "dotnetcore-original.svg" },
+      { name: "Node.js", icon: "nodejs-original.svg" },
+      { name: "Java", icon: "java-original.svg" },
+      { name: "Python", icon: "python-original.svg" },
+    ],
+  },
+  {
+    title: "Databázy",
+    items: [
+      { name: "PostgreSQL", icon: "postgresql-original.svg" },
+      { name: "Oracle", icon: "oracle-original.svg" },
+      { name: "Supabase", icon: "supabase-original.svg" },
+    ],
+  },
+  {
+    title: "Nasadenie",
+    items: [
+      { name: "Git", icon: "git-original.svg" },
+      { name: "Docker", icon: "docker-original.svg" },
+      { name: "Azure", icon: "azure-original.svg" },
+      { name: "Vercel", icon: "vercel-original.svg" },
+      { name: "GitHub Actions", icon: "githubactions-original.svg" },
+    ],
+  },
 ]
 
 export default function TechStack() {
   return (
-    <section className="border-y border-zinc-900 bg-zinc-950/50 py-12 backdrop-blur-sm">
-      <div className="mx-auto max-w-6xl px-6">
-        <p className="mb-8 text-center text-sm font-medium tracking-widest text-zinc-400 uppercase">
-          Technológie, s ktorými pracujem
-        </p>
-        <div className="flex flex-wrap justify-center gap-8 opacity-80 md:gap-16">
-          {technologies.map((tech) => (
-            <motion.div
-              key={tech.name}
-              whileHover={{ scale: 1.05 }}
-              className="group flex cursor-default items-center gap-2 transition-all duration-300"
-            >
-              <div className="flex h-8 w-8 items-center justify-center grayscale filter transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(245,158,11,0.3)] group-hover:grayscale-0">
-                <img
-                  src={`${import.meta.env.BASE_URL}icons/${tech.icon}`}
-                  alt=""
-                  width={28}
-                  height={28}
-                  className="h-7 w-7 object-contain"
-                />
-              </div>
-              <span className="text-xs font-medium text-zinc-400 transition-colors duration-300 group-hover:text-amber-400 md:text-sm">
-                {tech.name}
-              </span>
-            </motion.div>
+    <section className="mx-auto max-w-[1200px] px-6 sm:px-10">
+      <div className="grid grid-cols-1 gap-10 border-t border-border py-14 lg:grid-cols-12">
+        <div className="space-y-4 lg:col-span-4">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            Technológie, s ktorými pracujem
+          </h2>
+          <p className="leading-relaxed text-muted-foreground">
+            Som junior full-stack developer z Čadce a rád tvorím aplikácie,
+            ktoré nielen dobre vyzerajú, ale aj spoľahlivo fungujú.
+          </p>
+          <Link
+            to="/o-mne"
+            className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary"
+          >
+            Viac o mne
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+          {groups.map((group) => (
+            <div key={group.title}>
+              <h3 className="mb-4 border-b border-border pb-2 text-sm font-bold">
+                {group.title}
+              </h3>
+              <ul className="space-y-3 text-sm text-muted-foreground">
+                {group.items.map((tech) => (
+                  <li key={tech.name} className="flex items-center gap-2.5">
+                    <img
+                      src={`${import.meta.env.BASE_URL}icons/${tech.icon}`}
+                      alt=""
+                      width={20}
+                      height={20}
+                      loading="lazy"
+                      className="h-5 w-5 object-contain"
+                    />
+                    {tech.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </div>

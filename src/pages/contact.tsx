@@ -1,74 +1,59 @@
-import { Button } from "@/components/ui/button"
 import { Mail } from "lucide-react"
-
-import { Github, Linkedin } from "../components/footer"
+import { Github, Linkedin } from "@/components/footer"
+import PageHeader from "@/components/page-header"
+import { Button } from "@/components/ui/button"
 import { usePageMeta } from "@/lib/use-page-meta"
+
+const profiles = [
+  {
+    label: "GitHub",
+    handle: "Tomas-Pytel",
+    href: "https://github.com/Tomas-Pytel",
+    icon: Github,
+  },
+  {
+    label: "LinkedIn",
+    handle: "Tomáš Pytel",
+    href: "https://www.linkedin.com/in/tom%C3%A1%C5%A1-pytel-6272863a4/",
+    icon: Linkedin,
+  },
+]
 
 export default function Contact() {
   usePageMeta("contact")
 
   return (
-    <div className="mx-auto max-w-4xl animate-in px-6 py-32 text-center duration-700 fade-in">
-      {/** Content */}
-      <p className="mb-6 text-sm font-bold tracking-[0.3em] text-amber-500 uppercase">
-        Kontakt
-      </p>
-      <h1 className="mb-8 text-5xl font-bold tracking-tighter text-white md:text-7xl">
-        Máte projekt alebo nápad? <br />
-        <span className="bg-linear-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
-          Ozvite sa mi.
-        </span>
-      </h1>
-
-      <p className="mx-auto mb-12 max-w-125 text-lg text-zinc-400">
-        Som otvorený novým príležitostiam a zaujímavým spoluprácam
-      </p>
-
-      <div className="flex flex-col items-center justify-center gap-6">
-        <Button
-          size="lg"
-          className="rounded-full bg-amber-500 px-8 py-6 text-lg font-bold text-zinc-950 transition-all hover:scale-105 hover:bg-amber-400"
-          asChild
-        >
+    <>
+      <PageHeader
+        label="Kontakt"
+        title="Máte projekt alebo nápad? Ozvite sa mi."
+      >
+        <p>Som otvorený novým príležitostiam a zaujímavým spoluprácam</p>
+        <Button asChild className="mt-8 h-auto px-6 py-3.5 font-bold">
           <a href="mailto:tomas.pytel12@gmail.com">
-            Poslať správu
-            <Mail className="ml-2 h-5 w-5" />
+            <Mail />
+            tomas.pytel12@gmail.com
           </a>
         </Button>
+      </PageHeader>
 
-        <div className="flex gap-4">
-          <Button
-            variant="outline"
-            size="icon"
-            className="h-12 w-12 rounded-full border-zinc-800 bg-zinc-900/50 hover:border-amber-500/50 hover:text-amber-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-amber-500/50"
-            asChild
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-6 py-14 sm:grid-cols-2 sm:px-10">
+        {profiles.map(({ label, handle, href, icon: Icon }) => (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            className="group flex items-center gap-5 border border-border bg-card p-6 transition-colors hover:border-primary/60"
           >
-            <a
-              href="https://github.com/Tomas-Pytel"
-              aria-label="GitHub"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Github className="h-6 w-6" />
-            </a>
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="h-12 w-12 rounded-full border-zinc-800 bg-zinc-900/50 hover:border-amber-500/50 hover:text-amber-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-amber-500/50"
-            asChild
-          >
-            <a
-              href="https://www.linkedin.com/in/tom%C3%A1%C5%A1-pytel-6272863a4/"
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Linkedin className="h-6 w-6" />
-            </a>
-          </Button>
-        </div>
+            <Icon className="h-6 w-6 text-muted-foreground transition-colors group-hover:text-primary" />
+            <span>
+              <span className="block font-bold">{label}</span>
+              <span className="text-sm text-muted-foreground">{handle}</span>
+            </span>
+          </a>
+        ))}
       </div>
-    </div>
+    </>
   )
 }
