@@ -14,6 +14,12 @@ const technologies = [
   { name: "Java", icon: "java-original.svg" },
   { name: "Python", icon: "python-original.svg" },
   { name: "Bootstrap", icon: "bootstrap-original.svg" },
+  { name: "MUI", icon: "materialui-original.svg" },
+  { name: "Supabase", icon: "supabase-original.svg" },
+  { name: "Docker", icon: "docker-original.svg" },
+  { name: "Azure", icon: "azure-original.svg" },
+  { name: "Vercel", icon: "vercel-original.svg" },
+  { name: "GitHub Actions", icon: "githubactions-original.svg" },
 ]
 
 export default function TechStack() {
