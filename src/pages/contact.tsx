@@ -1,4 +1,5 @@
-import { Mail } from "lucide-react"
+import { Send } from "lucide-react"
+import CopyEmailButton from "@/components/copy-email-button"
 import { Github, Linkedin } from "@/components/footer"
 import PageHeader from "@/components/page-header"
 import { Button } from "@/components/ui/button"
@@ -29,12 +30,19 @@ export default function Contact() {
         title="Máte projekt alebo nápad? Ozvite sa mi."
       >
         <p>Som otvorený novým príležitostiam a zaujímavým spoluprácam</p>
-        <Button asChild className="mt-8 h-auto px-6 py-3.5 font-bold">
-          <a href="mailto:tomas.pytel12@gmail.com">
-            <Mail />
-            tomas.pytel12@gmail.com
-          </a>
-        </Button>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <CopyEmailButton />
+          <Button
+            asChild
+            variant="outline"
+            className="h-auto px-6 py-3.5 font-semibold"
+          >
+            <a href="mailto:tomas.pytel12@gmail.com">
+              <Send />
+              Poslať správu
+            </a>
+          </Button>
+        </div>
       </PageHeader>
 
       <div className="mx-auto grid max-w-300 grid-cols-1 gap-8 px-6 py-14 [--radius:0.625rem] sm:grid-cols-2 sm:px-10">

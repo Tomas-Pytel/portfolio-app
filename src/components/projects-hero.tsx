@@ -86,7 +86,7 @@ const projects = [
 
 export default function ProjectsHero() {
   return (
-    <section className="mx-auto max-w-[1200px] px-6 py-10 sm:px-10 sm:py-14">
+    <section className="mx-auto max-w-300 px-6 py-10 sm:px-10 sm:py-14">
       <div className="mb-2 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="mb-2 font-mono text-xs text-muted-foreground">

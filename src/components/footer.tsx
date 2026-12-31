@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react"
 import { useLocation } from "react-router-dom"
-import { Button } from "./ui/button"
+import CopyEmailButton from "./copy-email-button"
 import type { NavLink } from "./navbar"
 
 export const Github = ({ className }: { className?: string }) => (
@@ -41,18 +41,14 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-hero-border bg-hero">
-      <div className="mx-auto max-w-[1200px] px-6 sm:px-10">
+      <div className="mx-auto max-w-300 px-6 sm:px-10">
         {showContact && (
           <div className="flex flex-col justify-between gap-8 border-b border-hero-border py-16 sm:pt-20 md:flex-row md:items-end">
             <h2 className="max-w-xl text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Máte projekt alebo nápad? Ozvite sa mi.
+              Zaujal vás môj profil? <br />
+              Ozvite sa mi.
             </h2>
-            <Button asChild className="h-auto self-start px-6 py-3.5 font-bold">
-              <a href="mailto:tomas.pytel12@gmail.com">
-                <Mail />
-                tomas.pytel12@gmail.com
-              </a>
-            </Button>
+            <CopyEmailButton className="self-start" />
           </div>
         )}
 

@@ -8,7 +8,7 @@ const metrics = [
 
 export default function Metrics() {
   return (
-    <section className="mx-auto max-w-[1200px] px-6 pt-8 pb-8 sm:px-10">
+    <section className="mx-auto max-w-300 px-6 pt-8 pb-8 sm:px-10">
       <dl className="grid grid-cols-2 gap-8 border-b border-border py-8 lg:grid-cols-4">
         {metrics.map(({ value, label }) => (
           <div key={label} className="flex flex-col-reverse justify-end">

@@ -32,7 +32,7 @@ const groups = [
     ],
   },
   {
-    title: "Nasadenie",
+    title: "Cloud a nástroje",
     items: [
       { name: "Git", icon: "git-original.svg" },
       { name: "Docker", icon: "docker-original.svg" },
@@ -45,15 +45,16 @@ const groups = [
 
 export default function TechStack() {
   return (
-    <section className="mx-auto max-w-[1200px] px-6 sm:px-10">
+    <section className="mx-auto max-w-300 px-6 sm:px-10">
       <div className="grid grid-cols-1 gap-10 border-t border-border py-14 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-4">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             Technológie, s ktorými pracujem
           </h2>
           <p className="leading-relaxed text-muted-foreground">
-            Som junior full-stack developer z Čadce a rád tvorím aplikácie,
-            ktoré nielen dobre vyzerajú, ale aj spoľahlivo fungujú.
+            Backend píšem v C# a ASP.NET Core, frontend v TypeScripte a Next.js.
+            Z praxe mám skúsenosti aj s Javou, PostgreSQL a nasadzovaním
+            aplikácií do Azure cez Docker.
           </p>
           <Link
             to="/o-mne"
