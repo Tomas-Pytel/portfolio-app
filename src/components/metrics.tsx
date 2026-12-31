@@ -1,7 +1,8 @@
 const metrics = [
-  { value: "3", label: "nasadené projekty" },
   { value: "1+", label: "rok praxe vo vývoji" },
-  { value: "3", label: "platformy: Vercel, Azure, GitHub Pages" },
+  { value: "3", label: "nasadené webové projekty" },
+
+  { value: "CI/CD", label: "Docker, GitHub Actions, Azure" },
   { value: "Bc.", label: "informatika, pokračujem na Ing." },
 ]
 

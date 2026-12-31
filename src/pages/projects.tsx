@@ -8,7 +8,15 @@ const allProjects = [
     platform: "Vercel · Azure",
     status: "Verejná ukážka",
     description:
-      "Informačný systém pre endokrinologickú ambulanciu. Spája evidenciu pacientov, objednávanie termínov, čakáreň, vyšetrenia a laboratórne výsledky. Verejná ukážka so syntetickými dátami umožňuje vyskúšať si rolu lekára, sestry, recepcie aj administrátora. Frontend beží na Verceli, backend v Azure Container Apps z Docker obrazu uloženého v GHCR.",
+      "Informačný systém pre endokrinologickú ambulanciu. Spája evidenciu pacientov, objednávanie termínov, čakáreň, vyšetrenia a laboratórne výsledky. Verejná ukážka so syntetickými dátami umožňuje vyskúšať si rolu lekára, sestry, recepcie aj administrátora.",
+    deployment:
+      "Frontend beží na Verceli, backend v Azure Container Apps z Docker obrazu uloženého v GHCR.",
+    highlights: [
+      "Prístup podľa rolí pre lekára, sestru, recepciu a administrátora",
+      "Záznam aktivity používateľov (audit log)",
+      "Oficiálne číselníky: diagnózy MKCH-10 z NCZI a lieky zo ŠÚKL",
+      "Zostavenie a testy v GitHub Actions pri každom pull requeste",
+    ],
     link: "https://endocare-lac.vercel.app/",
     github: "https://github.com/Tomas-Pytel/endocare",
     image: `${import.meta.env.BASE_URL}endocare.webp`,
@@ -27,7 +35,15 @@ const allProjects = [
     platform: "Vercel · Azure",
     status: "Vo vývoji",
     description:
-      "Webová aplikácia na správu prenajímaných nehnuteľností, nájomníkov a zmlúv. Projekt je vo vývoji, neskôr pribudnú platby, vyúčtovanie a portál nájomníka. Frontend beží na Verceli, backend v Azure Container Apps z Docker obrazu uloženého v GHCR.",
+      "Webová aplikácia na správu prenajímaných nehnuteľností, nájomníkov a zmlúv. Projekt je vo vývoji, neskôr pribudnú platby, vyúčtovanie a portál nájomníka.",
+    deployment:
+      "Frontend beží na Verceli, backend v Azure Container Apps z Docker obrazu uloženého v GHCR.",
+    highlights: [
+      "Prihlásenie cez Supabase Auth",
+      "Nasadenie backendu v Azure a frontendu na Verceli",
+      "Integračné testy nad skutočnou databázou PostgreSQL cez Testcontainers",
+      "Zostavenie a testy v GitHub Actions pri každom pull requeste",
+    ],
     link: "https://flatily-rosy.vercel.app/",
     github: "https://github.com/Tomas-Pytel/flatily2",
     image: `${import.meta.env.BASE_URL}flatily.webp`,
@@ -47,7 +63,13 @@ const allProjects = [
     platform: "GitHub Pages",
     status: "Táto stránka",
     description:
-      "Táto stránka — osobné portfólio postavené na modernom stacku s dôrazom na animácie, typografiu a čistý kód. Na GitHub Pages sa nasadzuje automaticky cez GitHub Actions.",
+      "Táto stránka — osobné portfólio postavené na modernom stacku s dôrazom na animácie, typografiu a čistý kód.",
+    deployment: "Na GitHub Pages sa nasadzuje automaticky cez GitHub Actions.",
+    highlights: [
+      "Kontrola kódu, zostavenie a nasadenie po každej zmene v hlavnej vetve",
+      "Responzívny dizajn pre mobil aj desktop",
+      "Animácie rešpektujú systémové nastavenie obmedzeného pohybu",
+    ],
     link: "https://tomas-pytel.github.io/portfolio-app/",
     github: "https://github.com/tomas-pytel/portfolio-app",
     image: `${import.meta.env.BASE_URL}portfolio.webp`,
@@ -72,13 +94,9 @@ export default function ProjectsPage() {
         niečo nové.
       </PageHeader>
 
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-x-8 gap-y-14 px-6 py-14 sm:px-10 md:grid-cols-2">
+      <div className="mx-auto max-w-[1200px] px-6 pb-16 sm:px-10">
         {allProjects.map((project, i) => (
-          <ProjectCard
-            key={project.title}
-            project={project}
-            featured={i === 0}
-          />
+          <ProjectCard key={project.title} project={project} index={i} />
         ))}
       </div>
     </>

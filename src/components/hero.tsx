@@ -17,15 +17,18 @@ export default function Hero() {
             Som Tomáš Pytel, Full-stack Developer
           </p>
           <h1 className="max-w-xl text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.015em]">
-            Tvorím digitálne produkty spojením kódu a dizajnu
+            Vyvíjam webové aplikácie od databázy až po UI
           </h1>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Špecializujem sa na moderné používateľské rozhrania a škálovateľné
-            webové aplikácie, ktoré spájajú estetiku s funkčnosťou
+            Mám vyše roka praxe z tímového vývoja informačných systémov v
+            IPESOFTe a študujem Ing. informatiku na UNIZA. Pracujem s Reactom,
+            Next.js, ASP.NET, PostgreSQL a Dockerom. Hľadám prácu na pozícii
+            Full-stack Developer, kde sa môžem naplno zapojiť do vývoja reálnych
+            aplikácií.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Button asChild className="h-auto px-6 py-3 font-bold">
-              <Link to="/kontakt">Kontaktujte ma</Link>
+              <Link to="/kontakt">Stiahnuť CV</Link>
             </Button>
             <Link
               to="/projekty"

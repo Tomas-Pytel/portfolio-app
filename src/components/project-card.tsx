@@ -1,6 +1,7 @@
 import { motion } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
 import { Github } from "@/components/footer"
+import ProjectDetail from "@/components/project-detail"
 import { cn } from "@/lib/utils"
 
 export interface Project {
@@ -8,6 +9,9 @@ export interface Project {
   platform: string
   status: string
   description: string
+  deployment: string
+  /** Shown as a list in the project detail */
+  highlights: string[]
   link: string
   github?: string
   image: string
@@ -16,18 +20,19 @@ export interface Project {
 
 interface ProjectCardProps {
   project: Project
-  /** Full-width card with the image next to the text */
-  featured?: boolean
+  /** Position in the list, every second project has the image on the right */
+  index: number
   headingLevel?: "h2" | "h3"
 }
 
 export default function ProjectCard({
   project,
-  featured = false,
+  index,
   headingLevel: Heading = "h2",
 }: ProjectCardProps) {
-  const { title, platform, status, description, link, github, image, tags } =
-    project
+  const { title, platform, status, description, deployment } = project
+  const { link, github, image, tags } = project
+  const reversed = index % 2 === 1
 
   return (
     <motion.article
@@ -35,17 +40,16 @@ export default function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5 }}
-      className={cn(
-        "group flex flex-col gap-4",
-        featured &&
-          "md:col-span-2 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8"
-      )}
+      className="group grid grid-cols-1 items-center gap-8 border-b border-border py-10 last:border-b-0 lg:grid-cols-12 lg:gap-12 lg:py-16"
     >
       <a
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        className="block aspect-video overflow-hidden border border-border bg-secondary lg:col-span-7"
+        className={cn(
+          "block aspect-video overflow-hidden rounded-2xl border border-border bg-secondary [--radius:0.625rem] lg:col-span-7",
+          reversed && "lg:order-2"
+        )}
       >
         <img
           src={image}
@@ -58,18 +62,11 @@ export default function ProjectCard({
       </a>
 
       <div className="lg:col-span-5">
-        <div className="flex items-center justify-between gap-4 font-mono text-xs text-muted-foreground">
-          <span>{platform}</span>
-          <span>{status}</span>
-        </div>
-
-        <div className="mt-1.5 flex items-center justify-between gap-3">
-          <Heading
-            className={cn(
-              "text-xl font-bold tracking-tight transition-colors group-hover:text-primary",
-              featured && "lg:text-3xl"
-            )}
-          >
+        <p className="mb-3 font-mono text-xs text-muted-foreground">
+          {platform} · {status}
+        </p>
+        <div className="flex items-center justify-between gap-3">
+          <Heading className="text-2xl font-extrabold tracking-tight transition-colors group-hover:text-primary sm:text-3xl">
             {title}
           </Heading>
           <div className="flex items-center gap-1 text-muted-foreground">
@@ -97,13 +94,15 @@ export default function ProjectCard({
             </a>
           </div>
         </div>
-
-        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
           {description}
         </p>
-        <p className="mt-3 font-mono text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-4 text-sm leading-relaxed">{deployment}</p>
+        <p className="mt-4 font-mono text-xs leading-relaxed text-muted-foreground">
           {tags.join(" · ")}
         </p>
+
+        <ProjectDetail project={project} />
       </div>
     </motion.article>
   )
