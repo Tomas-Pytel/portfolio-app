@@ -29,10 +29,7 @@ export default function Contact() {
         title="Máte projekt alebo nápad? Ozvite sa mi."
       >
         <p>Som otvorený novým príležitostiam a zaujímavým spoluprácam</p>
-        <Button
-          asChild
-          className="mt-8 h-auto px-6 py-3.5 font-bold [--radius:0.625rem]"
-        >
+        <Button asChild className="mt-8 h-auto px-6 py-3.5 font-bold">
           <a href="mailto:tomas.pytel12@gmail.com">
             <Mail />
             tomas.pytel12@gmail.com

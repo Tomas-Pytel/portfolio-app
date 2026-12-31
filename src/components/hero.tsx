@@ -10,13 +10,13 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-8 px-6 pt-10 pb-16 sm:px-10 lg:min-h-[600px] lg:grid-cols-2 lg:pt-6 lg:pb-24"
+        className="mx-auto grid max-w-300 grid-cols-1 items-center gap-8 px-6 pt-10 pb-16 sm:px-10 lg:min-h-150 lg:grid-cols-2 lg:pt-6 lg:pb-24"
       >
         <div>
           <p className="mb-3 text-sm font-medium text-muted-foreground sm:text-base">
             Som Tomáš Pytel, Full-stack Developer
           </p>
-          <h1 className="max-w-xl text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.03em]">
+          <h1 className="max-w-xl text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.015em]">
             Tvorím digitálne produkty spojením kódu a dizajnu
           </h1>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -43,7 +43,7 @@ export default function Hero() {
           alt=""
           width={490}
           height={490}
-          className="mx-auto w-full max-w-80 hero-image-mask mix-blend-lighten contrast-125 lg:mr-0 lg:max-w-[490px]"
+          className="mx-auto w-full max-w-80 hero-image-mask mix-blend-lighten contrast-125 lg:mr-0 lg:max-w-122.5"
         />
       </motion.div>
     </section>

@@ -61,7 +61,7 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="flex items-center justify-center border border-hero-border p-2.5 text-muted-foreground transition-colors hover:text-primary md:hidden"
+            className="flex items-center justify-center rounded-lg border border-hero-border p-2.5 text-muted-foreground transition-colors [--radius:0.625rem] hover:text-primary md:hidden"
             onClick={() => setOpen(!open)}
             aria-label={open ? "Zavrieť menu" : "Otvoriť menu"}
             aria-expanded={open}
