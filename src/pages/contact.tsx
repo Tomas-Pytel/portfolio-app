@@ -29,7 +29,10 @@ export default function Contact() {
         title="Máte projekt alebo nápad? Ozvite sa mi."
       >
         <p>Som otvorený novým príležitostiam a zaujímavým spoluprácam</p>
-        <Button asChild className="mt-8 h-auto px-6 py-3.5 font-bold">
+        <Button
+          asChild
+          className="mt-8 h-auto px-6 py-3.5 font-bold [--radius:0.625rem]"
+        >
           <a href="mailto:tomas.pytel12@gmail.com">
             <Mail />
             tomas.pytel12@gmail.com
@@ -37,14 +40,14 @@ export default function Contact() {
         </Button>
       </PageHeader>
 
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-6 py-14 sm:grid-cols-2 sm:px-10">
+      <div className="mx-auto grid max-w-300 grid-cols-1 gap-8 px-6 py-14 [--radius:0.625rem] sm:grid-cols-2 sm:px-10">
         {profiles.map(({ label, handle, href, icon: Icon }) => (
           <a
             key={label}
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="group flex items-center gap-5 border border-border bg-card p-6 transition-colors hover:border-primary/60"
+            className="group flex items-center gap-5 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/60"
           >
             <Icon className="h-6 w-6 text-muted-foreground transition-colors group-hover:text-primary" />
             <span>
