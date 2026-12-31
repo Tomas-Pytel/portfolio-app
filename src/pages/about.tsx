@@ -4,34 +4,54 @@ import { Badge } from "@/components/ui/badge"
 import { Briefcase, GraduationCap } from "lucide-react"
 import { usePageMeta } from "@/lib/use-page-meta"
 
-const journey = [
+interface JourneyItem {
+  title: string
+  company: string
+  period: string
+  // An array is shown as a bullet list
+  description: string | string[]
+  type: "work" | "edu"
+}
+
+const journey: JourneyItem[] = [
   {
-    title: "Programátor / IT Systems Developer",
-    company: "IPESOFT spol. s r.o.",
+    title: "Programátor / IT systems developer (junior)",
+    company: "IPESOFT spol. s r.o., Žilina",
     period: "FEB 2025 – APR 2026",
-    description:
-      "Vývoj a údržba informačných systémov (Java, JavaScript, React, TypeScript). Práca s databázou Postgres, návrh UX/UI a návrh a implementácia aplikačného rozhrania pre interný systém.",
+    description: [
+      "Tímový vývoj a údržba informačných systémov (Java, JavaScript, React, TypeScript)",
+      "Práca s databázou PostgreSQL a písanie SQL dotazov",
+      "Návrh UI/UX a implementácia aplikačného rozhrania pre interný systém",
+    ],
     type: "work",
+  },
+  {
+    title: "Biomedicínska informatika (Ing.)",
+    company: "Žilinská univerzita (FRI)",
+    period: "2026 – súčasnosť",
+    description:
+      "Súčasné inžinierske štúdium na Fakulte riadenia a informatiky.",
+    type: "edu",
   },
   {
     title: "Inteligentné informačné systémy (Ing.)",
     company: "Žilinská univerzita (FRI)",
-    period: "SEP 2025 – doteraz",
+    period: "2025 – 2026",
     description:
-      "Pokračovanie v inžinierskom štúdiu so zameraním na pokročilé informačné systémy a AI.",
+      "Inžinierske štúdium so zameraním na pokročilé informačné systémy a AI.",
     type: "edu",
   },
   {
     title: "Informatika (Bc.)",
     company: "Žilinská univerzita (FRI)",
-    period: "SEP 2022 – JÚN 2025",
+    period: "2022 – 2025",
     description: "Získanie bakalárskeho titulu v odbore Informatika.",
     type: "edu",
   },
   {
-    title: "Bilingválne štúdium (Anglický jazyk)",
-    company: "Gymnázium J. M. Hurbana v Čadci",
-    period: "SEP 2017 – JÚN 2022",
+    title: "Bilingválna sekcia, anglický jazyk",
+    company: "Gymnázium J. M. Hurbana, Čadca",
+    period: "2017 – 2022",
     description:
       "Stredoškolské štúdium zamerané na anglický jazyk v bilingválnej sekcii.",
     type: "edu",
@@ -107,9 +127,17 @@ export default function About() {
                     </Badge>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {item.description}
-                    </p>
+                    {Array.isArray(item.description) ? (
+                      <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground marker:text-primary">
+                        {item.description.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {item.description}
+                      </p>
+                    )}
                   </CardContent>
                 </Card>
               </div>
