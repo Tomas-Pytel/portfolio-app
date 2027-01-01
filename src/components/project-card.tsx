@@ -1,39 +1,50 @@
 import { motion } from "framer-motion"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { Link } from "react-router-dom"
 import { Github } from "@/components/footer"
 
-export interface ProjectCard {
+export interface Project {
+  /** Unique, also the id of the project section on the /projekty page */
+  id: string
   title: string
+  platform: string
+  status: string
   description: string
-  link: string
+  deployment: string
+  /** Left out for this website, the visitor is already on it */
+  link?: string
   github?: string
   image: string
   tags: string[]
 }
 
 interface ProjectCardProps {
-  project: ProjectCard
-  index: number
+  project: Project
+  headingLevel?: "h2" | "h3"
 }
 
-export default function ProjectCard({ project, index }: ProjectCardProps) {
-  const { title, description, link, github, image, tags } = {
-    ...project,
-  }
+export default function ProjectCard({
+  project,
+  headingLevel: Heading = "h2",
+}: ProjectCardProps) {
+  const { id, title, platform, status, description, deployment } = project
+  const { link, github, image, tags } = project
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/50 p-6 transition-[translate,border-color,background-color,box-shadow] duration-300 hover:-translate-y-2 hover:border-amber-500/50 hover:bg-zinc-900 hover:shadow-2xl hover:shadow-amber-500/10"
+      transition={{ duration: 0.5 }}
+      className="group grid grid-cols-1 items-center gap-8 border-b border-border py-10 last:border-b-0 lg:grid-cols-12 lg:gap-12 lg:py-16"
     >
-      {/* Project image */}
-      <a
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="relative mb-6 block aspect-video w-full overflow-hidden rounded-xl bg-zinc-950"
+      {/* Without a public link the image leads to the project detail.
+          Every second project has the image on the right (group-even). */}
+      <Link
+        to={link ?? `/projekty#${id}`}
+        target={link && "_blank"}
+        rel={link && "noopener noreferrer"}
+        className="block aspect-video overflow-hidden rounded-2xl border border-border bg-secondary [--radius:0.625rem] lg:col-span-7 lg:group-even:order-2"
       >
         <img
           src={image}
@@ -41,61 +52,64 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           width={1440}
           height={810}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 rounded-xl ring-1 ring-white/10 ring-inset" />
-      </a>
+      </Link>
 
-      {/* Card content */}
-      <div className="flex flex-1 flex-col">
-        <div className="mb-4 flex items-center justify-between gap-4">
-          <h2 className="text-2xl font-bold text-zinc-100 transition-colors group-hover:text-amber-400">
+      <div className="lg:col-span-5">
+        <p className="mb-3 font-mono text-xs text-muted-foreground">
+          {platform} · {status}
+        </p>
+        <div className="flex items-center justify-between gap-3">
+          <Heading className="text-2xl font-extrabold tracking-tight transition-colors group-hover:text-primary sm:text-3xl">
             {title}
-          </h2>
-
-          {/* Link (icons) */}
-          <div className="flex items-center gap-1">
+          </Heading>
+          <div className="flex items-center gap-1 text-muted-foreground">
             {github && (
               <a
                 href={github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-1 text-zinc-400 transition-colors hover:text-white"
+                className="p-1.5 transition-colors hover:text-foreground"
                 title="Zdrojový kód na GitHube"
                 aria-label={`Zdrojový kód projektu ${title} na GitHube`}
               >
-                <Github className="h-5 w-5" />
+                <Github className="h-4 w-4" />
               </a>
             )}
-            <a
-              href={link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-1 text-zinc-400 transition-colors hover:text-amber-400"
-              title="Otvoriť projekt"
-              aria-label={`Otvoriť projekt ${title}`}
-            >
-              <ArrowUpRight className="h-6 w-6 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+            {link && (
+              <a
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-1.5 transition-colors hover:text-primary"
+                title="Otvoriť projekt"
+                aria-label={`Otvoriť projekt ${title}`}
+              >
+                <ArrowUpRight className="h-5 w-5" />
+              </a>
+            )}
           </div>
         </div>
-
-        <p className="mb-6 flex-1 text-base leading-relaxed text-zinc-400">
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
           {description}
         </p>
+        <p className="mt-4 text-sm leading-relaxed">{deployment}</p>
+        <p className="mt-4 font-mono text-xs leading-relaxed text-muted-foreground">
+          {tags.join(" · ")}
+        </p>
 
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-zinc-800 bg-zinc-950/50 px-3 py-1 text-xs font-medium text-zinc-400 transition-colors group-hover:border-zinc-700"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+        <Link
+          to={`/projekty#${id}`}
+          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-primary"
+        >
+          <span>
+            Detail projektu
+            <span className="sr-only"> {title}</span>
+          </span>
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
-    </motion.div>
+    </motion.article>
   )
 }
