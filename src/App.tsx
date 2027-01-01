@@ -7,11 +7,11 @@ export function App() {
   return (
     // Respects the "reduce motion" system setting
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-zinc-950 text-zinc-50 selection:bg-amber-500/30 selection:text-amber-50">
+      <div className="min-h-screen bg-background text-foreground selection:bg-primary/30">
         {/* Skip link for keyboard users */}
         <a
           href="#obsah"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-amber-500 focus:px-4 focus:py-2 focus:font-bold focus:text-zinc-950"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-primary focus:px-4 focus:py-2 focus:font-bold focus:text-primary-foreground"
         >
           Preskočiť na obsah
         </a>
@@ -26,7 +26,13 @@ export function App() {
 
         {/* Footer */}
         <Footer />
-        <ScrollRestoration />
+        {/* The first page of every visit has the key "default", the address
+            keeps its position separate so links like /projekty#flatily work */}
+        <ScrollRestoration
+          getKey={({ key, pathname, hash }) =>
+            key === "default" ? pathname + hash : key
+          }
+        />
       </div>
     </MotionConfig>
   )

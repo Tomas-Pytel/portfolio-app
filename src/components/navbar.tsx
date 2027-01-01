@@ -10,95 +10,92 @@ export interface NavLink {
   icon?: React.ElementType
 }
 
+const links: NavLink[] = [
+  { label: "Domov", href: "/" },
+  { label: "Projekty", href: "/projekty" },
+  { label: "O mne", href: "/o-mne" },
+  { label: "Kontakt", href: "/kontakt" },
+]
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
 
-  const links: NavLink[] = [
-    { label: "Domov", href: "/" },
-    { label: "Projekty", href: "/projekty" },
-    { label: "O mne", href: "/o-mne" },
-    { label: "Kontakt", href: "/kontakt" },
-  ]
-
   return (
-    <nav
-      aria-label="Hlavná navigácia"
-      className="mx-auto max-w-6xl px-4 sm:px-6"
-    >
-      {/* Top bar */}
-      <div className="flex items-center justify-between py-6">
-        <Link
-          to="/"
-          aria-label="Tomáš Pytel – domov"
-          onClick={() => setOpen(false)}
-          className="transition-transform duration-300 hover:scale-105 active:scale-95"
-        >
-          <img
-            src={`${import.meta.env.BASE_URL}portfolio-logo-192.webp`}
-            alt=""
-            width={48}
-            height={48}
-            className="h-12 w-12 rounded-xl object-contain transition-all duration-300"
-            style={{ filter: "drop-shadow(0 0 20px rgba(245,158,11,0.6))" }}
-          />
-        </Link>
+    <nav aria-label="Hlavná navigácia" className="bg-hero">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-10">
+        {/* Top bar */}
+        <div className="flex items-center justify-between gap-8 py-6">
+          <Link
+            to="/"
+            aria-label="Tomáš Pytel – domov"
+            onClick={() => setOpen(false)}
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}portfolio-logo-192.webp`}
+              alt=""
+              width={44}
+              height={44}
+              className="h-11 w-11 rounded-full object-cover"
+            />
+          </Link>
 
-        {/* Desktop links */}
-        <div className="hidden gap-1 text-sm font-medium text-zinc-400 md:flex">
-          {links.map((link, index) => (
-            <Button
-              key={index}
-              variant="ghost"
-              asChild
-              className="px-3 font-medium text-zinc-400 hover:bg-amber-500/10 hover:text-amber-400 aria-[current=page]:text-amber-400 dark:hover:bg-amber-500/10"
-            >
-              <RouterNavLink to={link.href}>{link.label}</RouterNavLink>
-            </Button>
-          ))}
+          {/* Desktop links */}
+          <div className="hidden items-center gap-7 text-sm font-medium text-muted-foreground md:flex">
+            {links.map((link) => (
+              <RouterNavLink
+                key={link.href}
+                to={link.href}
+                className="py-1 transition-colors hover:text-foreground aria-[current=page]:text-primary"
+              >
+                {link.label}
+              </RouterNavLink>
+            ))}
+          </div>
+
+          <Button
+            asChild
+            className="hidden h-auto px-4 py-2 text-xs font-semibold md:inline-flex"
+          >
+            <Link to="/kontakt">Kontaktujte ma</Link>
+          </Button>
+
+          {/* Mobile hamburger */}
+          <button
+            className="flex items-center justify-center rounded-lg border border-hero-border p-2.5 text-muted-foreground transition-colors [--radius:0.625rem] hover:text-primary md:hidden"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Zavrieť menu" : "Otvoriť menu"}
+            aria-expanded={open}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
 
-        {/* Mobile hamburger */}
-        <button
-          className="flex items-center justify-center rounded-lg border border-zinc-800 p-2 text-zinc-400 transition hover:border-zinc-700 hover:text-amber-400 md:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? "Zavrieť menu" : "Otvoriť menu"}
-          aria-expanded={open}
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </div>
-
-      {/* Mobile drawer */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-zinc-800 md:hidden"
-          >
-            <div className="flex flex-col gap-1 pt-2 pb-4">
-              {links.map((link, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                >
+        {/* Mobile drawer */}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+              className="overflow-hidden border-t border-hero-border md:hidden"
+            >
+              <div className="flex flex-col py-3">
+                {links.map((link) => (
                   <RouterNavLink
+                    key={link.href}
                     to={link.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-400 transition hover:bg-amber-500/10 hover:text-amber-400 aria-[current=page]:text-amber-400"
+                    className="py-3 font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-primary"
                   >
                     {link.label}
                   </RouterNavLink>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </nav>
   )
 }

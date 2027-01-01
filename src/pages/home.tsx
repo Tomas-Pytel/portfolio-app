@@ -1,4 +1,5 @@
 import Hero from "@/components/hero"
+import Metrics from "@/components/metrics"
 import ProjectsHero from "@/components/projects-hero"
 import TechStack from "@/components/tech-stack"
 import { usePageMeta } from "@/lib/use-page-meta"
@@ -56,8 +57,9 @@ export default function Home() {
     <div>
       <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       <Hero />
-      <TechStack />
+      <Metrics />
       <ProjectsHero />
+      <TechStack />
     </div>
   )
 }
