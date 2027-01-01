@@ -28,7 +28,12 @@ export default function Hero() {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Button asChild className="h-auto px-6 py-3 font-bold">
-              <Link to="/kontakt">Stiahnuť CV</Link>
+              <a
+                href={`${import.meta.env.BASE_URL}CV_Tomas_Pytel.pdf`}
+                download
+              >
+                Stiahnuť CV
+              </a>
             </Button>
             <Link
               to="/projekty"
