@@ -1,29 +1,41 @@
-# Portfólio – Tomáš Pytel
+# Tomáš Pytel – portfólio
 
-Osobné portfólio: <https://tomas-pytel.github.io/portfolio-app/>
+Som full-stack developer. Viac ako rok som v IPESOFTe pracoval na informačných systémoch (React, TypeScript, Java, PostgreSQL) a študujem Ing. na FRI UNIZA. Hľadám prácu na pozícii full-stack developer.
 
-React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui, Framer Motion a React Router.
+[Web](https://tomas-pytel.github.io/portfolio-app/) · [Životopis (PDF)](public/CV_Tomas_Pytel.pdf) · [LinkedIn](https://www.linkedin.com/in/tom%C3%A1%C5%A1-pytel-6272863a4/) · [tomas.pytel12@gmail.com](mailto:tomas.pytel12@gmail.com)
 
-## Príkazy
+[![Úvodná stránka portfólia](public/portfolio.webp)](https://tomas-pytel.github.io/portfolio-app/)
 
-| Príkaz              | Popis                     |
-| ------------------- | ------------------------- |
-| `npm install`       | inštalácia závislostí     |
-| `npm run dev`       | vývojový server           |
-| `npm run build`     | produkčný build do `dist` |
-| `npm run preview`   | náhľad buildu             |
-| `npm run lint`      | ESLint                    |
-| `npm run typecheck` | kontrola typov            |
+## O projekte
 
-## Nasadenie
+Zdrojový kód môjho osobného webu. Použité technológie: React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui, Framer Motion a React Router.
 
-Po každom merge do `main` web zostaví a nasadí GitHub Action `.github/workflows/deploy.yml`.
+- GitHub Pages nevie obslúžiť cesty single-page aplikácie. [`postbuild.js`](postbuild.js) preto po builde vytvorí HTML súbor pre každú podstránku s vlastným titulkom a popisom a k tomu `sitemap.xml`.
+- Každý merge do `main` spustí v GitHub Actions ESLint, kontrolu typov, build a nasadenie.
 
-## Kde čo upraviť
+### Podstránka Projekty
 
-- **Projekty:** `src/pages/projects.tsx` (všetky) a `src/components/projects-hero.tsx` (úvodná stránka), obrázky v `public/`
-- **Pracovná a študijná cesta:** `src/pages/about.tsx`
-- **Technológie:** `src/components/tech-stack.tsx`, ikony v `public/icons/`
-- **SEO titulky a popisy:** `src/lib/seo.json`
+![Podstránka Projekty](docs/screenshots/project-detail.webp)
 
-`postbuild.js` po builde vytvorí zo `seo.json` HTML pre každú podstránku a `sitemap.xml`. Nová stránka potrebuje cestu v `src/routes.tsx` aj záznam v `seo.json`.
+### Prax a štúdium
+
+![Časová os praxe a štúdia](docs/screenshots/about.webp)
+
+### Mobil
+
+<p>
+  <img src="docs/screenshots/mobile-home.webp" alt="Úvodná stránka na mobile" width="32%">
+  <img src="docs/screenshots/mobile-projects.webp" alt="Podstránka Projekty na mobile" width="32%">
+  <img src="docs/screenshots/mobile-about.webp" alt="Časová os na mobile" width="32%">
+</p>
+
+## Spustenie
+
+Používam Node.js 24.
+
+```bash
+npm install
+npm run dev
+```
+
+Web potom beží na <http://localhost:5173/portfolio-app/>. Produkčný build spustí `npm run build`.
