@@ -4,6 +4,7 @@ import ProjectCard from "@/components/project-card"
 
 const projects = [
   {
+    id: "endocare",
     title: "EndoCare",
     platform: "Vercel · Azure",
     status: "Verejná ukážka",
@@ -11,12 +12,6 @@ const projects = [
       "Informačný systém pre endokrinologickú ambulanciu. Spája evidenciu pacientov, objednávanie termínov, čakáreň, vyšetrenia a laboratórne výsledky. Verejná ukážka so syntetickými dátami umožňuje vyskúšať si rolu lekára, sestry, recepcie aj administrátora.",
     deployment:
       "Backend beží ako Docker kontajner v Azure, databáza na Supabase.",
-    highlights: [
-      "Prístup podľa rolí pre lekára, sestru, recepciu a administrátora",
-      "Záznam aktivity používateľov (audit log)",
-      "Oficiálne číselníky: diagnózy MKCH-10 z NCZI a lieky zo ŠÚKL",
-      "Zostavenie a testy v GitHub Actions pri každom pull requeste",
-    ],
     link: "https://endocare-lac.vercel.app/",
     github: "https://github.com/Tomas-Pytel/endocare",
     image: `${import.meta.env.BASE_URL}endocare.webp`,
@@ -31,6 +26,7 @@ const projects = [
     ],
   },
   {
+    id: "flatily",
     title: "Flatily",
     platform: "Vercel · Azure",
     status: "Vo vývoji",
@@ -38,12 +34,6 @@ const projects = [
       "Webová aplikácia na správu nájomných nehnuteľností, nájomníkov a zmlúv. Projekt je vo vývoji, neskôr pribudnú platby, vyúčtovanie a portál nájomníka.",
     deployment:
       "API v .NET 10 s prihlásením cez Supabase Auth a typmi z OpenAPI.",
-    highlights: [
-      "Prihlásenie cez Supabase Auth",
-      "Nasadenie backendu v Azure a frontendu na Verceli",
-      "Integračné testy nad skutočnou databázou PostgreSQL cez Testcontainers",
-      "Zostavenie a testy v GitHub Actions pri každom pull requeste",
-    ],
     link: "https://flatily-rosy.vercel.app/",
     github: "https://github.com/Tomas-Pytel/flatily2",
     image: `${import.meta.env.BASE_URL}flatily.webp`,
@@ -60,18 +50,13 @@ const projects = [
     ],
   },
   {
+    id: "portfolio",
     title: "Portfolio Web",
     platform: "GitHub Pages",
     status: "Táto stránka",
     description:
       "Osobné portfólio určené pre recruiterov a vývojárov, ktoré predstavuje moje skúsenosti, technické zručnosti, realizované projekty a životopis.",
     deployment: "Na GitHub Pages sa nasadzuje automaticky cez GitHub Actions.",
-    highlights: [
-      "Kontrola kódu, zostavenie a nasadenie po každej zmene v hlavnej vetve",
-      "Responzívny dizajn pre mobil aj desktop",
-      "Animácie rešpektujú systémové nastavenie obmedzeného pohybu",
-    ],
-    link: "https://tomas-pytel.github.io/portfolio-app/",
     github: "https://github.com/tomas-pytel/portfolio-app",
     image: `${import.meta.env.BASE_URL}portfolio.webp`,
     tags: [
@@ -106,13 +91,8 @@ export default function ProjectsHero() {
       </div>
 
       <div>
-        {projects.map((project, i) => (
-          <ProjectCard
-            key={project.title}
-            project={project}
-            index={i}
-            headingLevel="h3"
-          />
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} headingLevel="h3" />
         ))}
       </div>
     </section>

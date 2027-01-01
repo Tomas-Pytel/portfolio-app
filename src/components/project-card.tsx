@@ -1,18 +1,18 @@
 import { motion } from "framer-motion"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { Link } from "react-router-dom"
 import { Github } from "@/components/footer"
-import ProjectDetail from "@/components/project-detail"
-import { cn } from "@/lib/utils"
 
 export interface Project {
+  /** Unique, also the id of the project section on the /projekty page */
+  id: string
   title: string
   platform: string
   status: string
   description: string
   deployment: string
-  /** Shown as a list in the project detail */
-  highlights: string[]
-  link: string
+  /** Left out for this website, the visitor is already on it */
+  link?: string
   github?: string
   image: string
   tags: string[]
@@ -20,19 +20,15 @@ export interface Project {
 
 interface ProjectCardProps {
   project: Project
-  /** Position in the list, every second project has the image on the right */
-  index: number
   headingLevel?: "h2" | "h3"
 }
 
 export default function ProjectCard({
   project,
-  index,
   headingLevel: Heading = "h2",
 }: ProjectCardProps) {
-  const { title, platform, status, description, deployment } = project
+  const { id, title, platform, status, description, deployment } = project
   const { link, github, image, tags } = project
-  const reversed = index % 2 === 1
 
   return (
     <motion.article
@@ -42,14 +38,13 @@ export default function ProjectCard({
       transition={{ duration: 0.5 }}
       className="group grid grid-cols-1 items-center gap-8 border-b border-border py-10 last:border-b-0 lg:grid-cols-12 lg:gap-12 lg:py-16"
     >
-      <a
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={cn(
-          "block aspect-video overflow-hidden rounded-2xl border border-border bg-secondary [--radius:0.625rem] lg:col-span-7",
-          reversed && "lg:order-2"
-        )}
+      {/* Without a public link the image leads to the project detail.
+          Every second project has the image on the right (group-even). */}
+      <Link
+        to={link ?? `/projekty#${id}`}
+        target={link && "_blank"}
+        rel={link && "noopener noreferrer"}
+        className="block aspect-video overflow-hidden rounded-2xl border border-border bg-secondary [--radius:0.625rem] lg:col-span-7 lg:group-even:order-2"
       >
         <img
           src={image}
@@ -59,7 +54,7 @@ export default function ProjectCard({
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-      </a>
+      </Link>
 
       <div className="lg:col-span-5">
         <p className="mb-3 font-mono text-xs text-muted-foreground">
@@ -82,16 +77,18 @@ export default function ProjectCard({
                 <Github className="h-4 w-4" />
               </a>
             )}
-            <a
-              href={link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-1.5 transition-colors hover:text-primary"
-              title="Otvoriť projekt"
-              aria-label={`Otvoriť projekt ${title}`}
-            >
-              <ArrowUpRight className="h-5 w-5" />
-            </a>
+            {link && (
+              <a
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-1.5 transition-colors hover:text-primary"
+                title="Otvoriť projekt"
+                aria-label={`Otvoriť projekt ${title}`}
+              >
+                <ArrowUpRight className="h-5 w-5" />
+              </a>
+            )}
           </div>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -102,7 +99,16 @@ export default function ProjectCard({
           {tags.join(" · ")}
         </p>
 
-        <ProjectDetail project={project} />
+        <Link
+          to={`/projekty#${id}`}
+          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-primary"
+        >
+          <span>
+            Detail projektu
+            <span className="sr-only"> {title}</span>
+          </span>
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </motion.article>
   )

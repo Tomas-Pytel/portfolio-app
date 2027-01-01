@@ -26,7 +26,13 @@ export function App() {
 
         {/* Footer */}
         <Footer />
-        <ScrollRestoration />
+        {/* The first page of every visit has the key "default", the address
+            keeps its position separate so links like /projekty#flatily work */}
+        <ScrollRestoration
+          getKey={({ key, pathname, hash }) =>
+            key === "default" ? pathname + hash : key
+          }
+        />
       </div>
     </MotionConfig>
   )
